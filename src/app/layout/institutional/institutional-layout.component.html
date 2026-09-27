@@ -1,0 +1,18 @@
+<header>
+  <a routerLink="/">{{ business.name }}</a>
+  <nav>
+    <a routerLink="/servicos">Serviços</a>
+    <a routerLink="/sobre">Sobre</a>
+    <a routerLink="/avaliacoes">Avaliações</a>
+    <a routerLink="/contato">Contato</a>
+    <a routerLink="/curso-megahair">Curso Mega Hair</a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer>
+  <p>{{ business.fullName }}</p>
+</footer>
