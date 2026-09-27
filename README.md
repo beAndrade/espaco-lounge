@@ -1,6 +1,10 @@
+<<<<<<< HEAD
 # espaco-lounge
 
 Site institucional do Espaço Lounge Estúdio de Beleza.
+=======
+# Espaço Lounge - Luciana Andrade
+>>>>>>> 87932bb3943ab97d5bcc5db2454c0e1ef82562e9
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.23.
 
