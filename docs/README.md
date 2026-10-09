@@ -4,12 +4,10 @@ Este índice indica onde está cada fonte de verdade do projeto. Ele não descre
 
 ## Hierarquia
 
-Enquanto um documento abaixo não existir, a regra correspondente ainda não está formalizada.
-
 1. `package.json` é a fonte de verdade dos scripts e dos comandos definidos no projeto.
 2. O código e as configurações técnicas são a fonte de verdade do comportamento e da estrutura implementados. Consulte `src/`, `angular.json` e os arquivos `tsconfig*.json` para saber o que o projeto faz hoje.
-3. `docs/operacao.md` será a fonte de verdade do processo operacional, depois de criado e aprovado. Ainda não existe.
-4. `docs/contrato-de-prompts.md` será a fonte de verdade do formato dos prompts GPT para o Cursor. Ficará subordinado a `docs/operacao.md`. Ainda não existe.
+3. `docs/operacao.md` é a fonte de verdade do processo operacional.
+4. `docs/contrato-de-prompts.md` será a fonte de verdade do formato dos prompts GPT para o Cursor, subordinado a `docs/operacao.md`. Ainda não existe. Enquanto não existir, essa regra não está formalizada.
 
 Se uma descrição no `README.md` divergir de um script, prevalece `package.json`. Se divergir do comportamento implementado, prevalecem o código e as configurações.
 
@@ -17,12 +15,12 @@ Se uma descrição no `README.md` divergir de um script, prevalece `package.json
 
 - [README.md](../README.md) — identidade do site e comandos de execução e validação.
 - `docs/README.md` — este índice.
+- [docs/operacao.md](operacao.md) — papéis, fluxo, gates de aprovação, bloqueios e política de Git e documentação.
 
 ## Documentos planejados
 
-Ainda não criados:
+Ainda não criado:
 
-- `docs/operacao.md` — processo operacional.
 - `docs/contrato-de-prompts.md` — formato dos prompts GPT para o Cursor.
 
 ## O que esta documentação não autoriza
