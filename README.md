@@ -4,6 +4,10 @@ Site do Espaço Lounge Estúdio de Beleza. A presença institucional do estúdio
 
 Aplicação Angular 19, com os comandos definidos em `package.json`.
 
+## Documentação
+
+O índice documental está em [docs/README.md](docs/README.md).
+
 ## Execução
 
 ```bash
