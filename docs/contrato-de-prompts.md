@@ -6,7 +6,7 @@ Este contrato padroniza os prompts que o GPT envia ao Cursor no projeto `espaco-
 
 Aprovar este contrato não autoriza a implementação de nenhum incremento. Cada execução depende de escopo e autorização próprios.
 
-Os agentes próprios de Architecture Review, Implementation e QA ainda não existem. Eles dependem de criação e validação no Incremento 3. Este contrato não afirma que já estão instalados. A regra transitória de `docs/operacao.md` continua valendo até lá.
+Os agentes `architecture-review`, `implementation` e `qa` estão em `.cursor/agents/`. A autorização do responsável continua obrigatória. Impeccable não está instalado.
 
 ## Identificação obrigatória
 
@@ -98,18 +98,18 @@ Todo prompt que autorizar alterações exige:
 - Inspeção inicial da branch, do status e dos commits recentes.
 - Proteção das alterações preexistentes.
 - Revisão do diff.
-- Staging limitado aos arquivos autorizados.
-- Commit isolado do incremento, quando aplicável.
-- Mensagem de commit escrita naquele prompt. A mensagem de outro trabalho não é reutilizada.
+- Staging limitado aos arquivos autorizados e esvaziado ao encerrar.
+- Mensagem de commit escrita naquele prompt, para o responsável usar depois da revisão. A mensagem de outro trabalho não é reutilizada.
+- O agente não cria o commit.
 - Ausência de push, merge, rebase ou troca de branch sem autorização explícita.
 
-A política permanente de commit, prefixos e bloqueios está em `docs/operacao.md`. Prompts de planejamento e de revisão somente leitura não pedem commit.
+A política permanente de commit, prefixos e bloqueios está em `docs/operacao.md`. O responsável cria o commit isolado depois de revisar o relatório e o diff. Prompts de planejamento e de revisão somente leitura não pedem commit.
 
 ## Tipos de prompt
 
 - Planejamento: `Plan Mode`. Entrega diagnóstico, alternativas, dependências, critérios de aceite e plano de execução. Não altera arquivos.
 - Architecture Review: somente leitura. Emite parecer sobre plano, riscos e coerência: aprovado, aprovado com condições ou reprovado. Não implementa.
-- Implementação: `Agent Mode`. Executa o escopo aprovado, nos arquivos autorizados, com critérios de aceite, validação, regras de Git e relatório. Não declara QA.
+- Implementação: `Agent Mode`. Executa o escopo aprovado, nos arquivos autorizados, com critérios de aceite, validação, regras de Git e relatório. Não declara QA e não cria commit.
 - QA: somente leitura e independente de quem implementou. Verifica critérios, evidências e defeitos. Emite parecer aprovado ou reprovado. Não corrige arquivos.
 - Product / Design: especifica problema, escopo, experiência e aceite, conforme o incremento. Não autoriza implementação por si só.
 - Impeccable: apoia o craft visual somente quando o responsável tiver aprovado o uso. Não substitui Architecture Review nem QA funcional. Não está instalado por este contrato.
@@ -157,7 +157,8 @@ Regras de Git:
 - Não incluir alterações preexistentes.
 - Revisar o diff e executar git diff --check.
 - Staging somente dos arquivos autorizados.
-- Mensagem de commit deste incremento:
+- Mensagem de commit deste incremento, para o responsável usar depois da revisão:
+- Não criar o commit. Deixar o staging vazio.
 - Não fazer push, merge, rebase nem troca de branch.
 
 Condições de parada:

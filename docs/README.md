@@ -17,6 +17,9 @@ Se uma descrição no `README.md` divergir de um script, prevalece `package.json
 - `docs/README.md` — este índice.
 - [docs/operacao.md](operacao.md) — papéis, fluxo, gates de aprovação, bloqueios e política de Git e documentação.
 - [docs/contrato-de-prompts.md](contrato-de-prompts.md) — estrutura dos prompts GPT para o Cursor.
+- [../.cursor/agents/architecture-review.md](../.cursor/agents/architecture-review.md) — revisão de arquitetura, somente leitura.
+- [../.cursor/agents/implementation.md](../.cursor/agents/implementation.md) — execução do escopo aprovado, sem commit.
+- [../.cursor/agents/qa.md](../.cursor/agents/qa.md) — validação independente, somente leitura.
 
 ## O que esta documentação não autoriza
 

@@ -8,7 +8,7 @@ A aprovação deste modelo não autoriza incrementos futuros. Cada incremento de
 
 Este processo vale apenas para o repositório `espaco-lounge`. Regras e arquivos do projeto Nexa não fazem parte dele.
 
-Formalizar os papéis abaixo não significa que os agentes correspondentes já existam.
+Os agentes `architecture-review`, `implementation` e `qa` estão em `.cursor/agents/`. Product / Design e Impeccable não têm agente.
 
 ## Papéis
 
@@ -36,7 +36,7 @@ Implementa somente o escopo explicitamente aprovado. Consulta as fontes de verda
 
 Não amplia o escopo, não reabre decisões congeladas e não inventa dados institucionais. Não altera arquivos preexistentes alheios ao incremento.
 
-Relata alterações, validações, limitações e problemas encontrados. A própria implementação não é aprovação de QA.
+Relata alterações, validações, limitações e problemas encontrados. A própria implementação não é aprovação de QA. Não cria commit.
 
 Entrega as mudanças do escopo e o relatório do que foi feito e verificado.
 
@@ -69,19 +69,19 @@ A instalação e a integração do Impeccable não fazem parte deste documento e
 9. Correção e revalidação, se houver reprovação.
 10. Atualização documental.
 11. Revisão final do diff e do staging.
-12. Commit isolado do incremento.
+12. Commit isolado do incremento, feito pelo responsável depois da revisão do relatório e do diff.
 13. Relatório final e autorização explícita para o próximo incremento.
 
 O processo é proporcional à complexidade do incremento. Essa proporção não elimina os controles essenciais: escopo, autorização, validação, proteção do Git, relatório e bloqueio de avanço.
 
-## Regra transitória até os agentes
+## Agentes validados
 
-Até que Architecture Review e QA próprios existam e sejam validados no Incremento 3:
+Os três agentes foram exercitados no Incremento 3. Architecture Review e QA não alteraram arquivos. Implementation, com escopo de não editar, apenas confirmou o HEAD. A autorização explícita do responsável continua obrigatória.
 
 - O responsável aprova o plano antes da implementação.
-- Depois da implementação, o responsável revisa o relatório e o diff como gate de conclusão.
-- O agente de implementação não declara aprovação independente de QA.
-- Não há revisão automatizada nem agente funcional desses papéis antes dessa criação e validação.
+- Depois da implementação, o responsável revisa o relatório e o diff antes do commit.
+- O agente de implementação não declara aprovação independente de QA e não cria o commit.
+- A restrição de somente leitura está no texto de Architecture Review e QA. Não há campo de permissão que impeça a escrita por configuração.
 
 ## Gates e bloqueios
 
@@ -139,12 +139,13 @@ Antes do commit:
 
 Depois da validação:
 
-- Criar um commit isolado por incremento, quando o incremento produzir mudança versionada.
+- O agente de implementação não cria o commit. Prepara o diff, deixa o staging vazio e entrega o relatório.
+- O responsável cria o commit isolado depois de revisar o relatório e o diff, quando o incremento produzir mudança versionada.
 - Usar mensagem curta e descritiva, com prefixo adequado, como `docs:` ou `chore:`.
 - Registrar no relatório os comandos executados, os resultados e as limitações.
 - Não declarar como aprovada uma validação que não foi executada.
 
-Push, merge, rebase e troca de branch exigem autorização explícita do responsável. Um commit local não autoriza o próximo incremento.
+A autorização explícita do responsável continua obrigatória antes da implementação. Push, merge, rebase e troca de branch também exigem autorização explícita. Um commit local não autoriza o próximo incremento.
 
 ## Encerramento
 
@@ -155,7 +156,7 @@ Um incremento está concluído quando:
 - As validações pertinentes foram executadas e relatadas.
 - A documentação afetada foi atualizada, quando isso era necessário e estava autorizado.
 - O diff e o staging foram revisados.
-- O commit previsto foi criado, quando aplicável.
+- O commit previsto foi criado pelo responsável, quando aplicável.
 - O relatório final descreve o estado real do repositório.
 
 Depois do relatório, o trabalho para até autorização explícita do próximo incremento.
