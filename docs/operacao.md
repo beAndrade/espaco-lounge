@@ -4,7 +4,7 @@ Este documento é a fonte de verdade do processo operacional do Espaço Lounge. 
 
 A aprovação deste modelo não autoriza incrementos futuros. Cada incremento depende de escopo definido e de autorização explícita do responsável.
 
-O contrato de prompts, previsto para `docs/contrato-de-prompts.md`, ainda não existe. Quando for criado e aprovado, deverá respeitar este processo. Se o processo e o contrato de prompts conflitarem, a execução para. O responsável decide qual regra prevalece. Nenhuma das duas é ignorada em silêncio.
+`docs/contrato-de-prompts.md` é a fonte de verdade da estrutura dos prompts GPT para o Cursor e permanece subordinado a este processo. Se os documentos conflitarem, a execução para. O responsável decide qual regra prevalece. Nenhuma das duas é ignorada em silêncio.
 
 Este processo vale apenas para o repositório `espaco-lounge`. Regras e arquivos do projeto Nexa não fazem parte dele.
 
@@ -117,7 +117,7 @@ Etapa condicional não dispensa autorização explícita, validação pertinente
 - `package.json` prevalece para os scripts e os comandos definidos no projeto.
 - O código e as configurações prevalecem para o comportamento técnico implementado.
 - Este arquivo, `docs/operacao.md`, prevalece para o processo operacional.
-- `docs/contrato-de-prompts.md`, quando criado e aprovado, define a estrutura dos prompts e deve respeitar este processo.
+- `docs/contrato-de-prompts.md` é a fonte de verdade da estrutura dos prompts GPT para o Cursor e deve respeitar este processo.
 - `docs/README.md` é o índice. Ele deve ser atualizado quando a hierarquia ou o inventário documental mudar.
 
 Se código e documentação divergirem, ninguém escolhe em silêncio qual lado corrigir. A divergência é registrada. A correção só segue se estiver autorizada no incremento atual. Dúvida de produto ou de arquitetura volta ao responsável.
