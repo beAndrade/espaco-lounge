@@ -1,65 +1,33 @@
-<<<<<<< HEAD
-# espaco-lounge
+# Espaço Lounge — Estúdio de Beleza
 
-Site institucional do Espaço Lounge Estúdio de Beleza.
-=======
-# Espaço Lounge - Luciana Andrade
->>>>>>> 87932bb3943ab97d5bcc5db2454c0e1ef82562e9
+Site do Espaço Lounge Estúdio de Beleza. A presença institucional do estúdio e a área comercial do curso de Mega Hair ficam neste mesmo projeto. A rota do curso é `/curso-megahair`.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.23.
+Aplicação Angular 19, com os comandos definidos em `package.json`.
 
-## Development server
-
-To start a local development server, run:
+## Execução
 
 ```bash
-ng serve
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Sobe o servidor de desenvolvimento em `http://localhost:4200/`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Validação
 
 ```bash
-ng generate component component-name
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Gera a compilação de produção, com prerender, em `dist/espaco-lounge`.
 
 ```bash
-ng generate --help
+npm test
 ```
 
-## Building
-
-To build the project run:
+Executa os testes unitários com Karma.
 
 ```bash
-ng build
+npm run serve:ssr:espaco-lounge
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Sobe o servidor SSR a partir de `dist/espaco-lounge`. Rode o build antes. A porta padrão é `4000`, ou o valor de `PORT`.
