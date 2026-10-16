@@ -10,7 +10,12 @@ const browserDistFolder = resolve(serverDistFolder, '../browser');
 const indexHtml = join(serverDistFolder, 'index.server.html');
 
 const app = express();
-const commonEngine = new CommonEngine();
+// Desenvolvimento local aceita somente localhost.
+// Se NG_ALLOWED_HOSTS estiver definida, o CommonEngine instalado usa essa lista no lugar desta.
+// No deploy, defina nela o hostname público exato. Não use "*".
+const commonEngine = new CommonEngine({
+  allowedHosts: ['localhost'],
+});
 
 /**
  * Example Express Rest API endpoints can be defined here.
@@ -49,7 +54,13 @@ app.get('**', (req, res, next) => {
       publicPath: browserDistFolder,
       providers: [{ provide: APP_BASE_HREF, useValue: baseUrl }],
     })
-    .then((html) => res.send(html))
+    .then((html) => {
+      if (html.includes('<app-not-found')) {
+        res.status(404);
+      }
+
+      res.send(html);
+    })
     .catch((err) => next(err));
 });
 
