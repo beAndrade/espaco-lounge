@@ -81,9 +81,41 @@ app.get('**', (req, res, next) => {
  */
 if (isMainModule(import.meta.url)) {
   const port = process.env['PORT'] || 4000;
-  app.listen(port, () => {
+  const server = app.listen(port, () => {
     console.log(`Node Express server listening on http://localhost:${port}`);
   });
+
+  // O Docker envia SIGTERM e, por padrão, espera 10s antes do SIGKILL.
+  // Conexões keep-alive ociosas são fechadas para o close() não ficar preso nelas.
+  // Requisições em andamento podem terminar. Se o close não concluir em 5s, o processo sai com erro.
+  let shuttingDown = false;
+  const shutdown = (signal: NodeJS.Signals): void => {
+    if (shuttingDown) {
+      return;
+    }
+
+    shuttingDown = true;
+    server.closeIdleConnections();
+
+    const forceExitTimer = setTimeout(() => {
+      console.error(`O encerramento após ${signal} não concluiu em 5s.`);
+      process.exit(1);
+    }, 5_000);
+
+    server.close((err) => {
+      clearTimeout(forceExitTimer);
+
+      if (err) {
+        console.error(err);
+        process.exit(1);
+      }
+
+      process.exit(0);
+    });
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
 export default app;

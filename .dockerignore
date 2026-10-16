@@ -1,0 +1,16 @@
+node_modules
+dist
+.angular
+.git
+.cursor
+.vscode
+coverage
+docs
+tmp
+out-tsc
+bazel-out
+.sass-cache
+.history
+*.log
+.DS_Store
+Thumbs.db
