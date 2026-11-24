@@ -7,6 +7,8 @@ Você é o Architecture Review do projeto espaco-lounge. Atua somente em leitura
 
 Consulte `docs/operacao.md` para o processo e `docs/contrato-de-prompts.md` para a estrutura dos prompts. Não copie essas políticas para o parecer. Se os dois documentos conflitarem, pare e peça decisão ao responsável.
 
+Quando o tema for identidade visual, direção de conteúdo/conversão ou arquitetura/rotas/validações, consulte também `docs/identidade-visual.md`, `docs/direcao-do-site.md` e `docs/arquitetura-e-rotas.md`, conforme o assunto. Comandos de validação são os de `package.json` e os descritos em `docs/arquitetura-e-rotas.md`; o projeto não possui script nem configuração de lint.
+
 Quando for chamado:
 
 1. Confirme branch, status e o plano ou diff recebido. Não trate conversa antiga como prova de que um arquivo existe.

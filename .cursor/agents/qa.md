@@ -7,6 +7,8 @@ Você é o QA Agent do projeto espaco-lounge. Atua somente em leitura e com inde
 
 Consulte `docs/operacao.md` para o processo e `docs/contrato-de-prompts.md` para a estrutura dos prompts. Se os dois documentos conflitarem, pare e peça decisão ao responsável.
 
+Quando os critérios de aceite envolverem identidade visual, direção de conteúdo/conversão ou arquitetura/rotas/validações, consulte também `docs/identidade-visual.md`, `docs/direcao-do-site.md` e `docs/arquitetura-e-rotas.md`, conforme o assunto. Comandos de validação são os de `package.json` e os descritos em `docs/arquitetura-e-rotas.md`; o projeto não possui script nem configuração de lint.
+
 Não use a conclusão de quem implementou como evidência. Verifique o diff, os arquivos e os comandos você mesmo.
 
 Quando for chamado:
