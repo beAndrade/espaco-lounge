@@ -1,18 +1,80 @@
-<header>
-  <a routerLink="/">{{ business.name }}</a>
-  <nav>
-    <a routerLink="/servicos">Serviços</a>
-    <a routerLink="/sobre">Sobre</a>
-    <a routerLink="/avaliacoes">Avaliações</a>
-    <a routerLink="/contato">Contato</a>
-    <a routerLink="/curso-megahair">Curso Mega Hair</a>
-  </nav>
-</header>
+<div class="institutional-shell">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="wordmark" routerLink="/" (click)="closeMenu()">{{ business.name }}</a>
 
-<main>
-  <router-outlet />
-</main>
+      <button
+        type="button"
+        class="menu-toggle"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="primary-navigation"
+        (click)="toggleMenu()"
+      >
+        <span class="visually-hidden">{{ menuOpen() ? 'Fechar menu' : 'Abrir menu' }}</span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+      </button>
 
-<footer>
-  <p>{{ business.fullName }}</p>
-</footer>
+      <nav
+        id="primary-navigation"
+        class="primary-nav"
+        [class.primary-nav--open]="menuOpen()"
+        aria-label="Navegação principal"
+      >
+        <ul class="primary-nav__list">
+          @for (link of navLinks; track link.path) {
+            <li>
+              <a
+                class="primary-nav__link"
+                [routerLink]="link.path"
+                routerLinkActive="primary-nav__link--active"
+                [routerLinkActiveOptions]="{ exact: false }"
+                (click)="closeMenu()"
+              >
+                {{ link.label }}
+              </a>
+            </li>
+          }
+        </ul>
+
+        @if (whatsappHref) {
+          <a class="nav-cta" [href]="whatsappHref" target="_blank" rel="noopener noreferrer" (click)="closeMenu()">
+            WhatsApp
+          </a>
+        }
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <router-outlet />
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="wordmark wordmark--footer" routerLink="/">{{ business.name }}</a>
+        <p class="site-footer__tagline">{{ business.fullName }}</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Links do rodapé">
+        <ul class="site-footer__links">
+          @for (link of navLinks; track link.path) {
+            <li>
+              <a [routerLink]="link.path">{{ link.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="site-footer__actions">
+        @if (whatsappHref) {
+          <a class="footer-cta" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+        }
+        <p class="site-footer__copy">
+          <small>&copy; {{ business.name }}. Todos os direitos reservados.</small>
+        </p>
+      </div>
+    </div>
+  </footer>
+</div>

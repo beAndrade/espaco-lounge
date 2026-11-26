@@ -1,1 +1,129 @@
-<h1>Início</h1>
+<article class="home">
+  <section class="home-hero" aria-labelledby="home-hero-heading">
+    <div class="home-hero__surface" aria-hidden="true"></div>
+    <div class="home-hero__content">
+      <p class="home-hero__eyebrow">{{ business.name }}</p>
+      <h1 id="home-hero-heading">{{ business.fullName }}</h1>
+      <p class="home-hero__lede">
+        Um estúdio de beleza pensado para acolher, cuidar e valorizar você em cada visita.
+      </p>
+      <div class="home-hero__actions">
+        @if (whatsappHref) {
+          <a class="home-btn home-btn--primary" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+            Agendar pelo WhatsApp
+          </a>
+        }
+        <a class="home-btn home-btn--secondary" routerLink="/servicos">Conhecer serviços</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-ambiente-heading">
+  <div class="home-section__wrap">
+    <h2 id="home-ambiente-heading" class="home-section__title">Ambiente</h2>
+    <p class="home-section__intro">
+      Conheça o espaço do salão — fotografias do ambiente serão publicadas aqui.
+    </p>
+    <div class="home-slot-grid" role="list">
+      <div class="home-slot" role="listitem">
+        <span class="home-slot__label">Espaço de atendimento</span>
+      </div>
+      <div class="home-slot" role="listitem">
+        <span class="home-slot__label">Recepção e área comum</span>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="home-section home-section--accent" aria-labelledby="home-servicos-heading">
+    <div class="home-section__wrap">
+      <h2 id="home-servicos-heading" class="home-section__title">Serviços</h2>
+      <p class="home-section__intro">
+        Visão geral dos cuidados oferecidos no estúdio. A lista completa estará na página de serviços.
+      </p>
+      <a class="home-link" routerLink="/servicos">Ver página de serviços</a>
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-megahair-heading">
+    <div class="home-section__wrap">
+      <h2 id="home-megahair-heading" class="home-section__title">Curso Mega Hair</h2>
+      <p class="home-section__intro">
+        Formação dedicada à técnica Mega Hair, com informações e inscrição na página do curso.
+      </p>
+      <a class="home-link" routerLink="/curso-megahair">Saiba mais sobre o curso</a>
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-resultados-heading">
+    <div class="home-section__wrap">
+      <h2 id="home-resultados-heading" class="home-section__title">Resultados</h2>
+      <p class="home-section__intro">Trabalhos realizados no estúdio — galeria em preparação.</p>
+      <div class="home-slot-grid home-slot-grid--three" role="list">
+        @for (slot of [1, 2, 3]; track slot) {
+          <div class="home-slot home-slot--compact" role="listitem">
+            <span class="home-slot__label">Resultado {{ slot }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-equipe-heading">
+    <div class="home-section__wrap">
+      <h2 id="home-equipe-heading" class="home-section__title">Equipe</h2>
+      <p class="home-section__intro">Profissionais do estúdio — perfis serão adicionados quando disponíveis.</p>
+      <div class="home-slot-grid home-slot-grid--three" role="list">
+        @for (slot of [1, 2, 3]; track slot) {
+          <div class="home-slot home-slot--portrait" role="listitem">
+            <span class="home-slot__label">Perfil profissional</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-section--accent" aria-labelledby="home-prova-heading">
+    <div class="home-section__wrap">
+      <h2 id="home-prova-heading" class="home-section__title">Avaliações e depoimentos</h2>
+      <div class="home-prova">
+        <div class="home-prova__col" aria-labelledby="home-google-heading">
+          <h3 id="home-google-heading" class="home-subtitle">Avaliações no Google</h3>
+          <p class="home-empty">Estrutura reservada para avaliações verificadas.</p>
+        </div>
+        <div class="home-prova__col" aria-labelledby="home-depoimentos-heading">
+          <h3 id="home-depoimentos-heading" class="home-subtitle">Depoimentos</h3>
+          <p class="home-empty">Estrutura reservada para depoimentos de clientes.</p>
+        </div>
+      </div>
+      <a class="home-link" routerLink="/avaliacoes">Ir para avaliações</a>
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="home-local-heading">
+    <div class="home-section__wrap">
+      <h2 id="home-local-heading" class="home-section__title">Localização</h2>
+      <p class="home-section__intro">Endereço e mapa serão exibidos aqui quando os dados estiverem disponíveis.</p>
+      <div class="home-map-slot" role="img" aria-label="Área reservada para mapa do estúdio">
+        <span>Mapa e endereço em breve</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-section--cta" aria-labelledby="home-contato-heading">
+    <div class="home-section__wrap home-section__wrap--center">
+      <h2 id="home-contato-heading" class="home-section__title">Contato</h2>
+      <p class="home-section__intro">
+        Fale com o estúdio ou envie uma mensagem pelos canais oficiais.
+      </p>
+      <div class="home-hero__actions">
+        @if (whatsappHref) {
+          <a class="home-btn home-btn--primary" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+        }
+        <a class="home-btn home-btn--secondary" routerLink="/contato">Página de contato</a>
+      </div>
+    </div>
+  </section>
+</article>

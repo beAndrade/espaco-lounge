@@ -26,7 +26,7 @@ describe('routes', () => {
 
   it('keeps the institutional pages inside the institutional layout', async () => {
     const pages: Array<{ url: string; component: Type<unknown>; heading: string }> = [
-      { url: '/', component: HomeComponent, heading: 'Início' },
+      { url: '/', component: HomeComponent, heading: 'Espaço Lounge Estúdio de Beleza' },
       { url: '/servicos', component: ServicesComponent, heading: 'Serviços' },
       { url: '/sobre', component: AboutComponent, heading: 'Sobre' },
       { url: '/avaliacoes', component: ReviewsComponent, heading: 'Avaliações' },

@@ -1,3 +1,53 @@
-// Design tokens — a serem definidos em etapa futura
+// Identidade — Espaço Lounge
 
-$font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+// Cores
+$color-espresso: #382b26;
+$color-marfim: #f8f4ed;
+$color-champagne: #c7b697;
+
+$color-text: $color-espresso;
+$color-text-muted: rgba($color-espresso, 0.72);
+$color-bg: $color-marfim;
+$color-surface: #fff;
+$color-border: rgba($color-espresso, 0.12);
+
+// Tipografia
+$font-family-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+$font-family-display: 'Bodoni Moda', 'Times New Roman', Times, serif;
+$font-family-base: $font-family-ui;
+
+$font-size-xs: 0.8125rem;
+$font-size-sm: 0.875rem;
+$font-size-base: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-xl: 1.375rem;
+$font-size-2xl: clamp(1.75rem, 4vw, 2.5rem);
+$font-size-3xl: clamp(2rem, 5vw, 3rem);
+
+$line-height-tight: 1.15;
+$line-height-base: 1.55;
+$line-height-relaxed: 1.65;
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+
+// Layout
+$navbar-height: 88px;
+$touch-target-min: 44px;
+$content-max-width: 72rem;
+$section-spacing: clamp(3rem, 8vw, 5.5rem);
+$gutter: clamp(1rem, 4vw, 2rem);
+
+// Raios e sombras
+$radius-sm: 4px;
+$radius-md: 8px;
+$shadow-soft: 0 4px 24px rgba($color-espresso, 0.06);
+
+// Transições
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+
+// Z-index
+$z-navbar: 100;
+$z-nav-overlay: 90;

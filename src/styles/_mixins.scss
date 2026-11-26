@@ -1,1 +1,108 @@
-// Mixins — a serem definidos em etapa futura
+@use 'variables' as *;
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid $color-champagne;
+  outline-offset: 2px;
+}
+
+@mixin interactive-focus {
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+@mixin section-shell {
+  padding-block: $section-spacing;
+  padding-inline: $gutter;
+}
+
+@mixin content-wrap {
+  width: 100%;
+  max-width: $content-max-width;
+  margin-inline: auto;
+}
+
+@mixin wordmark {
+  font-family: $font-family-display;
+  font-weight: 500;
+  color: $color-espresso;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+@mixin btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: $touch-target-min;
+  padding: 0.75rem 1.5rem;
+  font-family: $font-family-ui;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-marfim;
+  background-color: $color-espresso;
+  border: 2px solid $color-espresso;
+  border-radius: $radius-sm;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+
+  @include interactive-focus;
+
+  @include motion-safe {
+    &:hover {
+      background-color: lighten($color-espresso, 6%);
+      border-color: lighten($color-espresso, 6%);
+    }
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+@mixin btn-secondary {
+  @include btn-primary;
+  color: $color-espresso;
+  background-color: transparent;
+  border-color: $color-espresso;
+
+  @include motion-safe {
+    &:hover {
+      background-color: rgba($color-espresso, 0.06);
+      color: $color-espresso;
+    }
+  }
+}
+
+@mixin section-heading {
+  font-family: $font-family-ui;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text;
+  margin: 0 0 0.75rem;
+}
+
+@mixin empty-slot {
+  padding: 2rem;
+  border: 1px dashed $color-border;
+  border-radius: $radius-md;
+  background-color: rgba($color-espresso, 0.02);
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+  line-height: $line-height-relaxed;
+  text-align: center;
+}
